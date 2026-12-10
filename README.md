@@ -1,6 +1,8 @@
 # TikClean
 
-A lightweight TikTok desktop application for Windows.
+<img src=".github/assets/tikclean-preview.png" alt="TikClean application preview" width="960">
+
+A lightweight desktop window for TikTok on Windows.
 
 ## Overview
 
@@ -42,5 +44,8 @@ TikTok and ByteDance may still collect data according to their own policies and 
 ## License
 
 Copyright (c) 2026 AKA-CAPTAIN
-
 Licensed under the MIT License. See [LICENSE](LICENSE).
+
+## Trademark Notice
+
+TikTok is a trademark of ByteDance. TikClean is an independent project and is not affiliated with, endorsed by, or sponsored by ByteDance or TikTok.
