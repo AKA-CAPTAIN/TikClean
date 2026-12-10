@@ -26,19 +26,9 @@ fn main() {
 
             let privacy_script = r#"
 (() => {
-  const removeAds = () => {
-    document.querySelectorAll(
-      '[data-e2e="ad-card"], [data-e2e="sponsored-label"], [data-e2e="toplive-ad"], .tiktok-ad, [class*="ad-container"], [data-testid*="ad"]'
-    ).forEach(el => el.remove());
-  };
-
-  removeAds();
-  if (document.documentElement) {
-    new MutationObserver(removeAds).observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
-  }
+  const style = document.createElement('style');
+  style.textContent = '[data-e2e="ad-card"],[data-e2e="sponsored-label"],[data-e2e="toplive-ad"],.tiktok-ad,[class*="ad-container"],[data-testid*="ad"]{display:none!important}';
+  (document.head || document.documentElement).appendChild(style);
 })();
 "#;
 
@@ -53,6 +43,7 @@ fn main() {
             .resizable(true)
             .decorations(true)
             .visible(true)
+            .additional_browser_args("--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,OptimizationHints,MediaRouter,Translate --autoplay-policy=no-user-gesture-required --disable-background-networking --disable-component-update --disable-domain-reliability --disk-cache-size=33554432 --media-cache-size=16777216 --js-flags=--max-old-space-size=256")
             .initialization_script(privacy_script)
             .on_navigation(|url| {
                 url.scheme() == "https"
