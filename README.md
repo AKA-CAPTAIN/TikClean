@@ -1,29 +1,28 @@
-# TikClean
+# tikclean
 
-<img src=".github/assets/tikclean-preview.png" alt="TikClean application preview" width="960">
+a small tiktok window for windows. no browser around it.
 
-TikTok in a compact native window, for Windows.
-
-Tauri again: WebView2 loads tiktok.com, links are kept inside TikTok's own domains, and the injected cleanup removes supported ad containers. Low overhead is the entire reason this exists.
-
-## What you need
-
-Windows 10 or newer, the WebView2 runtime (already there on current Windows), Rust and the Microsoft C++ Build Tools.
-
-## Build
+## run (this)
 
 ```powershell
 cargo build --release
 ```
 
-Output: `target\release\tikclean.exe`.
+this builds the app. the file appears at `target\release\tikclean.exe`. double-click it to start.
+you need rust and the microsoft c++ build tools first. webview2 is already installed on windows 10 and 11.
+if you only want to check the code, `cargo check` is faster and creates no exe.
 
-## Privacy
+## what it does
 
-TikClean does not run a separate tracking service. It opens TikTok directly and applies local page cleanup. TikTok and ByteDance may still collect data under their own policies and account settings.
+- opens tiktok.com in a native window
+- keeps links inside tiktok's own pages
+- hides some ad containers with a small local script
 
-TikTok is a trademark of its owner. This project is not affiliated with them.
+## privacy
 
-## License
+it runs no tracking of its own. tiktok still collects data like it always does.
+this is an unofficial app, not connected to tiktok.
 
-MIT, copyright (c) 2026 AKA-CAPTAIN.
+## license
+
+mit, copyright (c) 2026 aka-captain
