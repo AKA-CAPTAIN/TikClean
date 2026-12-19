@@ -2,26 +2,13 @@
 
 <img src=".github/assets/tikclean-preview.png" alt="TikClean application preview" width="960">
 
-A lightweight desktop window for TikTok on Windows.
+TikTok in a compact native window, for Windows.
 
-## Overview
+Tauri again: WebView2 loads tiktok.com, links are kept inside TikTok's own domains, and the injected cleanup removes supported ad containers. Low overhead is the entire reason this exists.
 
-TikClean provides a compact native window for watching TikTok without a full browser interface.
+## What you need
 
-## Highlights
-
-- Native Windows interface
-- Uses Microsoft Edge WebView2
-- Low application overhead
-- Restricted HTTPS navigation
-- DOM cleanup for supported ad containers
-
-## Requirements
-
-- Windows 10 or newer
-- Microsoft Edge WebView2
-- Rust
-- Microsoft C++ Build Tools
+Windows 10 or newer, the WebView2 runtime (already there on current Windows), Rust and the Microsoft C++ Build Tools.
 
 ## Build
 
@@ -29,23 +16,14 @@ TikClean provides a compact native window for watching TikTok without a full bro
 cargo build --release
 ```
 
-The executable is generated at:
-
-```text
-target\release\tikclean.exe
-```
+Output: `target\release\tikclean.exe`.
 
 ## Privacy
 
-TikClean does not operate a separate tracking service. It opens TikTok directly and applies local page cleanup.
+TikClean does not run a separate tracking service. It opens TikTok directly and applies local page cleanup. TikTok and ByteDance may still collect data under their own policies and account settings.
 
-TikTok and ByteDance may still collect data according to their own policies and account settings.
+TikTok is a trademark of its owner. This project is not affiliated with them.
 
 ## License
 
-Copyright (c) 2026 AKA-CAPTAIN
-Licensed under the MIT License. See [LICENSE](LICENSE).
-
-## Trademark Notice
-
-TikTok is a trademark of ByteDance. TikClean is an independent project and is not affiliated with, endorsed by, or sponsored by ByteDance or TikTok.
+MIT, copyright (c) 2026 AKA-CAPTAIN.
